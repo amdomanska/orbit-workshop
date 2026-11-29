@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit's Accessibility Mission</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="brand"><span aria-hidden="true">✦</span> ORBIT'S ACCESSIBILITY MISSION</header>
+    <main id="main">
+      <section id="setup" hidden>
+        <h1>Station setup</h1>
+        <p>Choose a station for this Chromebook. Leave it on the title screen for the next group.</p>
+        <nav class="station-grid" aria-label="Choose a station">
+          <a href="?station=a"> <span class="letter">A</span> Lost in transmission <small>Digital</small></a>
+          <a href="?station=b"> <span class="letter">B</span> Navigating an alien planet <small>Physical · optional screen</small></a>
+          <a href="?station=c"> <span class="letter">C</span> Intergalactic departures <small>Digital</small></a>
+          <a href="?station=d"> <span class="letter">D</span> Alien assembly mission <small>Physical · optional screen</small></a>
+        </nav>
+      </section>
+      <section id="ready" class="ready" hidden>
+        <p class="eyebrow" id="station-label"></p>
+        <div class="planet" aria-hidden="true"><span></span></div>
+        <h1 id="station-title" tabindex="-1"></h1>
+        <p>Ready for your mission?</p>
+        <button id="start" class="primary">Start challenge</button>
+      </section>
+      <section id="activity" hidden aria-labelledby="activity-title">
+        <p class="eyebrow" id="active-label"></p>
+        <h1 id="activity-title" tabindex="-1"></h1>
+        <div id="activity-content"></div>
+        <footer class="actions"><button class="primary" id="finish">Finish challenge</button></footer>
+      </section>
+      <noscript><p>JavaScript must be enabled to start a station.</p></noscript>
+    </main>
+  </div>
+  <template id="challenge-a">
+    <div class="panel">
+      <h2>Incoming transmission</h2>
+      <p>Listen to the message from the spaceship. You can replay it as often as you need.</p>
+      <div class="transmission" aria-hidden="true"><span class="signal">◉</span><span>SPACE COMMUNICATION LINK</span><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <audio controls preload="none" data-recording="assets/transmission.mp3" aria-label="Incoming transmission"></audio>
+      <p class="draft-note" data-audio-note>Draft: add the recorded and mixed transmission to <code>assets/transmission.mp3</code> before the workshop.</p>
+      <p>Work together and record the information you discover on your detective worksheet.</p>
+    </div>
+  </template>
+  <template id="challenge-b">
+    <div class="panel"><h2>Find a route</h2><p>Follow the instructions at your physical station. Investigate how easy it is to spot the obstacles.</p><p>Record your observations on your detective worksheet.</p></div>
+  </template>
+  <template id="challenge-c">
+    <div class="panel"><h2>Spaceport departure board</h2><p>Aliens on Orbit's planet can distinguish colours that humans find very difficult to tell apart.</p><p>Use the departure board to find the cancelled flights. Record their flight numbers or destinations on your worksheet.</p>
+      <div class="legend" aria-label="Flight status key"><span><i class="status on-time" aria-hidden="true"></i> On time</span><span><i class="status cancelled" aria-hidden="true"></i> Cancelled</span><span><i class="status delayed" aria-hidden="true"></i> Delayed</span></div>
+      <table><caption class="sr-only">Intergalactic departures: draft colour-only activity</caption><thead><tr><th scope="col">Flight</th><th scope="col">Destination</th><th scope="col">Time</th><th scope="col">Status</th></tr></thead><tbody>
+      <tr><th scope="row">ORB01</th><td>Mars</td><td>10:30</td><td><span class="status on-time" aria-label="Colour indicator" role="img"></span></td></tr>
+      <tr><th scope="row">ORB02</th><td>Saturn</td><td>10:45</td><td><span class="status cancelled" aria-label="Colour indicator" role="img"></span></td></tr>
+      <tr><th scope="row">ORB03</th><td>Neptune</td><td>11:00</td><td><span class="status delayed" aria-label="Colour indicator" role="img"></span></td></tr>
+      <tr><th scope="row">ORB04</th><td>Earth</td><td>11:15</td><td><span class="status cancelled" aria-label="Colour indicator" role="img"></span></td></tr>
+      <tr><th scope="row">ORB05</th><td>Venus</td><td>11:30</td><td><span class="status on-time" aria-label="Colour indicator" role="img"></span></td></tr>
+      <tr><th scope="row">ORB06</th><td>Jupiter</td><td>11:45</td><td><span class="status on-time" aria-label="Colour indicator" role="img"></span></td></tr>
+      </tbody></table><p>What did you notice about this design?</p>
+    </div>
+  </template>
+  <template id="challenge-d">
+    <div class="panel"><h2>Assembly mission</h2><p>Use the objects and instructions at your physical station. Work together and investigate what makes the instructions easy or difficult to follow.</p><p>Record your observations on your detective worksheet.</p></div>
+  </template>
+</body>
+</html>
