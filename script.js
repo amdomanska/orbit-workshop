@@ -1,15 +1,19 @@
 'use strict';
 const stations = {
-  a: 'Lost in transmission',
-  b: 'Navigating an alien planet',
-  c: 'Intergalactic departures',
-  d: 'Lost in the space maze'
+  a: 'Lost in Transmission',
+  b: 'Mission to the Misty Planet',
+  c: 'Intergalactic Departures',
+  d: 'Lost in the Space Maze'
 };
+
 const params = new URLSearchParams(window.location.search);
 const station = params.get('station');
-const valid = Object.hasOwn(stations, station);
 const mode = params.get('mode');
-const presenterStation = ['a', 'c', 'd'].includes(station) && mode === 'teacher';
+
+const valid = Object.hasOwn(stations, station)
+    && (station !== 'b' || mode === 'teacher');
+
+const presenterStation = valid && mode === 'teacher';
 const captionedReveal = station === 'a' && mode === 'reveal';
 const presenterDashboard = !valid && mode === 'teacher';
 const setup = document.querySelector('#setup');
@@ -20,7 +24,9 @@ const title = document.querySelector('#station-title');
 const activeTitle = document.querySelector('#activity-title');
 const start = document.querySelector('#start');
 const finish = document.querySelector('#finish');
-
+if (station === 'b' && presenterStation) {
+  finish.hidden = true;
+}
 let cleanupActivity = null;
 
 function resetStation(moveFocus = false) {
@@ -62,8 +68,11 @@ if (presenterDashboard) {
   document.querySelector('#presenter-dashboard').hidden = false;
   document.title = "Presenter dashboard | Orbit's Accessibility Mission";
 } else if (valid) {
-  const suffix = station === 'a' && params.get('mode') === 'reveal' ? ' — captioned reveal' : (station === 'a' || station === 'c' || station === 'd') && params.get('mode') === 'teacher' ? ' — presenter test' : '';
-  title.textContent = stations[station] + suffix;
+  const suffix = captionedReveal
+      ? ' — captioned reveal'
+      : presenterStation && station !== 'b'
+          ? ' — presenter test'
+          : '';  title.textContent = stations[station] + suffix;
   activeTitle.textContent = stations[station] + suffix;
   document.querySelector('#station-label').textContent = `Station ${station.toUpperCase()}`;
   document.querySelector('#active-label').textContent = `Station ${station.toUpperCase()}`;
