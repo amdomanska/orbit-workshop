@@ -13,7 +13,24 @@
 <body>
 <div class="shell">
   <header class="brand"><span aria-hidden="true">✦</span> ORBIT'S ACCESSIBILITY MISSION</header>
+  <nav id="presenter-nav" class="presenter-nav" aria-label="Presenter navigation" hidden>
+    <a href="?mode=teacher" data-presenter-page="dashboard">Dashboard</a>
+    <a href="?station=a&amp;mode=teacher" data-presenter-page="a">A · Transmission</a>
+    <a href="?station=c&amp;mode=teacher" data-presenter-page="c">C · Departures</a>
+    <a href="?station=d&amp;mode=teacher" data-presenter-page="d">D · Space maze</a>
+  </nav>
   <main id="main">
+    <section id="presenter-dashboard" hidden>
+      <p class="eyebrow">Presenter mode</p>
+      <h1>Presenter dashboard</h1>
+      <p>Choose a challenge to demonstrate. Use the navigation above to switch between demonstrations at any time.</p>
+      <nav class="station-grid presenter-stations" aria-label="Choose a demonstration">
+        <a href="?station=a&amp;mode=teacher"><span class="letter">A</span> Lost in transmission <small>Compare audio settings and captions</small></a>
+        <a href="?station=c&amp;mode=teacher"><span class="letter">C</span> Intergalactic departures <small>Compare the three display modes</small></a>
+        <a href="?station=d&amp;mode=teacher"><span class="letter">D</span> Lost in the space maze <small>Compare alien and grouped controls</small></a>
+      </nav>
+      <p class="dashboard-back"><a href="./">Back to station setup</a></p>
+    </section>
     <section id="setup" hidden>
       <h1>Station setup</h1>
       <p>Choose a station for this Chromebook. Leave it on the title screen for the next group.</p>
@@ -24,8 +41,8 @@
       </nav>
       <section class="panel presenter-links" aria-labelledby="presenter-heading">
         <h2 id="presenter-heading">Presenter tools</h2>
-        <p>Set the listening difficulty, or open the presenter versions for the discussion.</p>
-        <div class="presenter-buttons"><a href="?station=a&amp;mode=teacher">Test transmission &amp; adjust sound</a><a href="?station=a&amp;mode=reveal">Show captioned transmission</a><a href="?station=c&amp;mode=teacher">Test departures board &amp; show accessible interface</a><a href="?station=d&amp;mode=teacher">Compare maze control panels</a></div>
+        <p>Open the demonstrations and compare the different interface designs.</p>
+        <a class="primary presenter-entry" href="?mode=teacher">Presenter dashboard <span aria-hidden="true">→</span></a>
       </section>
     </section>
     <section id="ready" class="ready" hidden>
@@ -119,8 +136,6 @@
       <button type="button" class="secondary" data-maze-reset>Restart maze</button>
     </div>
   </section>
-</template>
-<template id="presenter_mode">
 </template>
 </body>
 </html>

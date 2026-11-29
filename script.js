@@ -8,6 +8,10 @@ const stations = {
 const params = new URLSearchParams(window.location.search);
 const station = params.get('station');
 const valid = Object.hasOwn(stations, station);
+const mode = params.get('mode');
+const presenterStation = ['a', 'c', 'd'].includes(station) && mode === 'teacher';
+const captionedReveal = station === 'a' && mode === 'reveal';
+const presenterDashboard = !valid && mode === 'teacher';
 const setup = document.querySelector('#setup');
 const ready = document.querySelector('#ready');
 const activity = document.querySelector('#activity');
@@ -45,7 +49,19 @@ function startStation() {
   activeTitle.focus();
 }
 
-if (valid) {
+// The navigation sits outside the challenge content so restarting a
+// mission cannot remove it. It is never displayed in pupil mode.
+if (presenterStation || captionedReveal || presenterDashboard) {
+  const nav = document.querySelector('#presenter-nav');
+  nav.hidden = false;
+  const current = presenterDashboard ? 'dashboard' : station;
+  nav.querySelector(`[data-presenter-page="${current}"]`).setAttribute('aria-current', 'page');
+}
+
+if (presenterDashboard) {
+  document.querySelector('#presenter-dashboard').hidden = false;
+  document.title = "Presenter dashboard | Orbit's Accessibility Mission";
+} else if (valid) {
   const suffix = station === 'a' && params.get('mode') === 'reveal' ? ' — captioned reveal' : (station === 'a' || station === 'c' || station === 'd') && params.get('mode') === 'teacher' ? ' — presenter test' : '';
   title.textContent = stations[station] + suffix;
   activeTitle.textContent = stations[station] + suffix;
@@ -55,6 +71,8 @@ if (valid) {
   resetStation();
   start.addEventListener('click', startStation);
   finish.addEventListener('click', () => resetStation(true));
+  // Presenter links open the demonstration directly, skipping the pupil title screen.
+  if (presenterStation || captionedReveal) startStation();
 } else {
   setup.hidden = false;
 }
