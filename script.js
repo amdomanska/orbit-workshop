@@ -17,7 +17,10 @@ const activeTitle = document.querySelector('#activity-title');
 const start = document.querySelector('#start');
 const finish = document.querySelector('#finish');
 
+let cleanupActivity = null;
+
 function resetStation(moveFocus = false) {
+  if (cleanupActivity) { cleanupActivity(); cleanupActivity = null; }
   content.querySelectorAll('audio, video').forEach(media => {
     media.pause();
     media.removeAttribute('src');
@@ -34,23 +37,16 @@ function startStation() {
   if (!valid) return;
   const template = document.querySelector(`#challenge-${station}`);
   content.replaceChildren(template.content.cloneNode(true));
-  const audio = content.querySelector('audio[data-recording]');
-  if (audio) {
-    // Load only after Start. Hide the setup note once the recording plays.
-    audio.addEventListener('loadedmetadata', () => {
-      const note = content.querySelector('[data-audio-note]');
-      if (note) note.hidden = true;
-    });
-    audio.src = audio.dataset.recording;
-  }
+  if (station === 'a') cleanupActivity = window.mountTransmission(content, params);
   ready.hidden = true;
   activity.hidden = false;
   activeTitle.focus();
 }
 
 if (valid) {
-  title.textContent = stations[station];
-  activeTitle.textContent = stations[station];
+  const suffix = station === 'a' && params.get('mode') === 'reveal' ? ' — captioned reveal' : station === 'a' && params.get('mode') === 'teacher' ? ' — presenter test' : '';
+  title.textContent = stations[station] + suffix;
+  activeTitle.textContent = stations[station] + suffix;
   document.querySelector('#station-label').textContent = `Station ${station.toUpperCase()}`;
   document.querySelector('#active-label').textContent = `Station ${station.toUpperCase()}`;
   document.title = `${stations[station]} | Orbit's Accessibility Mission`;
